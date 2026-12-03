@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Pisula Games — niezależne studio gamedev, produkcja gier VR, QA i usługi B2B oraz produkcja wideo.">
     <title>Pisula Games</title>
 
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000'%3E%3Crect width='1000' height='1000' rx='200' fill='%231C1917'/%3E%3Cg transform='translate(145, 55) scale(0.85)'%3E%3Cpath d='M217.021 635.215L229.021 612.215L460.021 702.715L543.021 728.715L587.521 732.715L591.021 764.715L581.021 777.715L325.021 726.715L217.021 635.215Z' fill='%23FF5A36'/%3E%3Cpath d='M217.691 633.789C305.614 707.595 439.257 757.173 590.971 764.527C600.367 820.818 607.915 877.734 613.546 935.213C574.412 933.233 535.02 932.23 495.395 932.23C325.319 932.23 159.559 950.69 0 985.714C56.1331 858.004 129.702 739.692 217.691 633.789Z' fill='%23FAF7F2'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M821.654 0C832.342 60.0385 835.492 122.437 830.154 186.082C824.397 254.729 809.145 320.302 785.805 381.621C794.242 407.931 798.777 435.826 798.777 464.715C798.777 592.232 710.433 700.388 588.03 738.27C442.896 729.828 314.87 682.71 228.459 612.864C200.727 569.579 184.777 518.894 184.777 464.715C184.777 438.44 188.527 412.987 195.554 388.801C109.016 303.329 55.3848 184.616 55.3848 53.375C55.3848 46.5227 55.5318 39.7039 55.8213 32.9229C177.279 69.4627 291.289 123.204 395.021 191.312C425.44 181.842 457.97 176.715 491.777 176.715C523.043 176.715 553.218 181.101 581.64 189.251C638.25 101.703 722.833 34.749 821.654 0ZM605.732 543.903C594.99 519.558 567.845 504.164 538.461 507.947C518.824 510.476 502.323 521.038 492.275 535.607C493.811 542.554 497.631 548.944 503.154 554.355C514.032 562.228 526.427 567.928 539.634 570.981C542.263 571.339 544.955 571.57 547.694 571.665C548.087 579.263 548.148 587.092 547.844 595.083C547.805 596.089 547.76 597.091 547.711 598.091C546.948 598.105 546.182 598.115 545.416 598.118C515.244 598.255 487.113 590.275 463.516 576.431C484.652 600.759 513.625 615.708 545.526 615.563C577.461 615.419 606.323 600.175 627.243 575.611C606.315 588.174 581.732 596.104 555.249 597.784C555.289 597.019 555.326 596.252 555.355 595.482C555.668 587.27 555.344 579.274 554.455 571.618C577.988 570.489 597.752 559.304 605.732 543.903ZM421.961 405.444C420.727 386.842 399.707 373.089 375.011 374.726C350.314 376.363 331.293 392.77 332.525 411.373C333.759 429.976 354.779 443.73 379.476 442.093C404.172 440.456 423.194 424.047 421.961 405.444ZM673.201 389.71C671.967 371.108 650.948 357.354 626.251 358.991C601.554 360.628 582.534 377.036 583.767 395.639C585 414.241 606.02 427.995 630.717 426.358C655.414 424.721 674.434 408.313 673.201 389.71ZM101.521 93.7148C102.645 179.998 145.71 258.459 213.495 310.271C251.73 284.771 283.502 250.711 305.649 210.693C253.477 158.614 183.044 117.468 101.521 93.7148ZM788.031 64.124C726.241 90.4046 674.074 135.548 639.045 192.651C671.22 233.894 714.71 265.99 765.083 284.089C783.867 245.491 795.242 202.485 797.262 156.847C798.679 124.833 795.397 93.7012 788.031 64.124Z' fill='%23FAF7F2'/%3E%3C/g%3E%3C/svg%3E">
@@ -16,12 +17,12 @@
             --font-display: 'Nunito', sans-serif;
             --font-body: 'JetBrains Mono', monospace;
             --radius: 10px;
-
             --studio-spectral: #C084FC;
             --studio-incuvo: #38BDF8;
         }
 
         :root[data-theme="dark"] {
+            color-scheme: dark;
             --bg: #1C1917;
             --bg-glass: rgba(28, 25, 23, 0.92);
             --text: #FAF7F2;
@@ -36,6 +37,7 @@
         }
 
         :root[data-theme="light"] {
+            color-scheme: light;
             --bg: #FAF7F2;
             --bg-glass: rgba(250, 247, 242, 0.92);
             --text: #1C1917;
@@ -47,12 +49,11 @@
             --modal-backdrop: rgba(28, 25, 23, 0.65);
             --star-color: #D97706;
             --danger-red: #DC2626;
-
             --studio-spectral: #9333EA;
             --studio-incuvo: #0284C7;
         }
 
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -86,13 +87,20 @@
             display: none !important;
         }
 
+        .svg-sprite {
+            position: absolute;
+            width: 0;
+            height: 0;
+            overflow: hidden;
+        }
+
         img {
             max-width: 100%;
             height: auto;
             display: block;
         }
 
-        h1, h2, h3, .logo-title, .nav-link, .btn, .pillar-link, .social-btn, .modal-close-btn, .timeline-title, .cta-btn {
+        h1, h2, h3, .logo-title, .nav-link, .btn, .pillar-link, .social-btn, .modal-close-btn, .timeline-title, .cta-btn, .store-btn {
             font-family: var(--font-display);
             font-synthesis: none;
         }
@@ -441,7 +449,7 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 24px;
-            margin-bottom: 32px;
+            margin-bottom: 24px;
             align-items: stretch;
         }
 
@@ -449,11 +457,47 @@
             grid-row: span 2;
         }
 
+        .about-gear-card {
+            margin-bottom: 32px;
+        }
+
+        .gear-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 12px;
+        }
+
         .edu-list {
             display: flex;
             flex-direction: column;
-            gap: 32px;
-            margin-top: 14px;
+            gap: 26px;
+            margin-top: 16px;
+        }
+
+        .edu-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .edu-level-label {
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .edu-level-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background-color: var(--border);
         }
 
         .edu-item {
@@ -515,6 +559,17 @@
             color: var(--text);
         }
 
+        .edu-thesis-link {
+            color: inherit;
+            border-bottom: 1px dotted var(--border);
+            transition: color 0.18s ease, border-color 0.18s ease;
+        }
+
+        .edu-thesis-link:hover {
+            color: var(--text);
+            border-bottom-color: var(--accent);
+        }
+
         .edu-qual-list {
             list-style: none;
             margin-top: 12px;
@@ -538,7 +593,8 @@
             margin-top: 6px;
         }
 
-        .tools-group-label {
+        .tools-group-label,
+        .hardware-group-label {
             display: block;
             font-size: 0.7rem;
             color: var(--text-muted);
@@ -556,15 +612,6 @@
             flex-direction: column;
             gap: 14px;
             margin-top: 8px;
-        }
-
-        .hardware-group-label {
-            display: block;
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-bottom: 6px;
         }
 
         .hardware-list {
@@ -644,6 +691,108 @@
             transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
         }
 
+        .activity-card {
+            justify-content: flex-start;
+        }
+
+        .activity-card .pillar-link {
+            margin-top: 18px;
+            padding-top: 12px;
+        }
+
+        .featured-block {
+            margin-top: 20px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+        }
+
+        .featured-label {
+            display: block;
+            font-family: var(--font-body);
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 12px;
+        }
+
+        .featured-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .featured-item-link {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background-color: var(--surface);
+            transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+        }
+
+        .featured-item-link:hover {
+            border-color: var(--accent);
+            background-color: color-mix(in srgb, var(--accent) 6%, var(--surface));
+            transform: translateX(2px);
+        }
+
+        .featured-item-num {
+            font-family: var(--font-body);
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--accent);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .featured-item-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .featured-item-title {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 0.94rem;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1.3;
+            transition: color 0.18s ease;
+        }
+
+        .featured-item-link:hover .featured-item-title {
+            color: var(--accent);
+        }
+
+        .featured-item-desc {
+            display: block;
+            font-family: var(--font-body);
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            line-height: 1.48;
+            margin-top: 4px;
+        }
+
+        .featured-item-arrow {
+            font-family: var(--font-body);
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            flex-shrink: 0;
+            margin-top: 2px;
+            transition: color 0.18s ease, transform 0.18s ease;
+        }
+
+        .featured-item-link:hover .featured-item-arrow {
+            color: var(--accent);
+            transform: translateX(2px);
+        }
+
         a.item-card {
             cursor: pointer;
         }
@@ -654,6 +803,12 @@
             box-shadow: 4px 4px 0px var(--accent);
         }
 
+        .activity-card:hover {
+            transform: none;
+            box-shadow: none;
+            border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+        }
+
         a.item-card:hover .pillar-title,
         a.pillar-card:hover .pillar-title {
             color: var(--accent);
@@ -662,7 +817,6 @@
         .card-thumb {
             width: 100%;
             height: 210px;
-            max-height: 210px;
             background-color: var(--surface);
             border: 1px solid var(--border);
             border-radius: 7px;
@@ -678,16 +832,13 @@
         .item-card img {
             width: 100%;
             height: 210px;
-            max-height: 210px;
             object-fit: cover;
             object-position: center;
-            display: block;
         }
 
         .timeline-thumb {
             width: 100%;
             height: 190px;
-            max-height: 190px;
             background-color: var(--surface);
             border: 1px solid color-mix(in srgb, var(--studio-color) 35%, var(--border));
             border-radius: 7px;
@@ -702,10 +853,8 @@
         .timeline-thumb img {
             width: 100%;
             height: 190px;
-            max-height: 190px;
             object-fit: cover;
             object-position: center;
-            display: block;
         }
 
         .img-placeholder-label {
@@ -1169,7 +1318,6 @@
         .project-hero-media {
             width: 100%;
             height: 320px;
-            max-height: 320px;
             border-radius: 8px;
             border: 1px solid color-mix(in srgb, var(--modal-accent) 40%, var(--border));
             background-color: var(--surface);
@@ -1183,7 +1331,6 @@
         .project-hero-media img {
             width: 100%;
             height: 320px;
-            max-height: 320px;
             object-fit: cover;
             object-position: center;
         }
@@ -1225,6 +1372,51 @@
             color: var(--text);
         }
 
+        .modal-stores-section {
+            margin-top: 26px;
+            padding-top: 18px;
+            border-top: 1px dashed var(--border);
+        }
+
+        .modal-stores-label {
+            display: block;
+            font-family: var(--font-body);
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 12px;
+        }
+
+        .store-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .store-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border: 1px solid color-mix(in srgb, var(--modal-accent) 45%, var(--border));
+            border-radius: 8px;
+            background-color: var(--surface);
+            color: var(--text);
+            font-size: 0.9rem;
+            font-weight: 800;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+        }
+
+        .store-btn:hover {
+            border-color: var(--modal-accent);
+            color: var(--modal-accent);
+            box-shadow: 3px 3px 0px var(--modal-accent);
+            transform: translate(-2px, -2px);
+        }
+
         .carousel-widget {
             margin-top: 22px;
         }
@@ -1233,7 +1425,6 @@
             position: relative;
             width: 100%;
             height: 360px;
-            max-height: 360px;
             border-radius: 9px;
             border: 1px solid var(--border);
             background-color: var(--surface);
@@ -1246,7 +1437,6 @@
         .carousel-stage img {
             width: 100%;
             height: 360px;
-            max-height: 360px;
             object-fit: contain;
             background-color: rgba(0, 0, 0, 0.25);
         }
@@ -1593,6 +1783,7 @@
             .pillars-grid,
             .cards-grid-2,
             .about-bento-grid,
+            .gear-grid-3,
             .contact-box {
                 grid-template-columns: 1fr;
                 gap: 16px;
@@ -1848,19 +2039,16 @@
             .timeline-thumb,
             .timeline-thumb img {
                 height: 150px;
-                max-height: 150px;
             }
             .card-thumb,
             .card-thumb img,
             .item-card img {
                 height: 180px;
-                max-height: 180px;
             }
 
             .carousel-stage,
             .carousel-stage img {
                 height: 220px;
-                max-height: 220px;
             }
             .carousel-nav-btn {
                 width: 34px;
@@ -1888,7 +2076,9 @@
             .project-hero-media,
             .project-hero-media img {
                 height: 190px;
-                max-height: 190px;
+            }
+            .store-btn {
+                flex: 1 1 auto;
             }
 
             .pillar-title {
@@ -1950,20 +2140,25 @@
 </head>
 <body>
 
+    <svg class="svg-sprite" aria-hidden="true">
+        <symbol id="icon-yt" viewBox="0 0 24 24">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+        </symbol>
+        <symbol id="icon-ig" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </symbol>
+    </svg>
+
     <div class="top-utility-bar">
         <div class="container top-utility-inner">
             <div class="top-socials">
                 <a href="https://www.youtube.com/@PisulaGames" target="_blank" rel="noopener noreferrer" class="top-social-link" aria-label="YouTube">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-                    </svg>
+                    <svg aria-hidden="true"><use href="#icon-yt"></use></svg>
                     <span>YT</span>
                 </a>
                 <span class="divider">/</span>
                 <a href="https://www.instagram.com/pisulagames" target="_blank" rel="noopener noreferrer" class="top-social-link" aria-label="Instagram">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                    </svg>
+                    <svg aria-hidden="true"><use href="#icon-ig"></use></svg>
                     <span>IG</span>
                 </a>
             </div>
@@ -1994,11 +2189,7 @@
                 </svg>
                 <div>
                     <div class="logo-title">Pisula <span>Games</span></div>
-                    <div class="logo-subtitle" 
-                         data-pl="GAMEDEV // VR // VIDEO" 
-                         data-en="GAMEDEV // VR // VIDEO">
-                         GAMEDEV // VR // VIDEO
-                    </div>
+                    <div class="logo-subtitle" data-pl="GAMEDEV // VR // VIDEO" data-en="GAMEDEV // VR // VIDEO">GAMEDEV // VR // VIDEO</div>
                 </div>
             </a>
         </div>
@@ -2041,29 +2232,27 @@
 
             <div id="home" class="page-view active">
                 <section class="hero-box">
-                    <h1 class="hero-title" 
-                        data-pl="Tworzę autorskie gry indie i wspieram produkcje zewnętrznych studiów.<br>I nie tylko." 
+                    <h1 class="hero-title"
+                        data-pl="Tworzę autorskie gry indie i wspieram produkcje zewnętrznych studiów.<br>I nie tylko."
                         data-en="I create original indie games and support external studio productions.<br>And much more.">
                         Tworzę autorskie gry indie i wspieram produkcje zewnętrznych studiów.<br>I nie tylko.
                     </h1>
-                    <p class="hero-desc" 
-                       data-pl="Niezależne studio gamedev oraz usługi B2B. Posiadam doświadczenie w wydawaniu gier na PC (Steam), PlayStation oraz Meta Quest — ze szczególnym naciskiem na wirtualną rzeczywistość (VR). Realizuję także projekty z zakresu wideo." 
+                    <p class="hero-desc"
+                       data-pl="Niezależne studio gamedev oraz usługi B2B. Posiadam doświadczenie w wydawaniu gier na PC (Steam), PlayStation oraz Meta Quest — ze szczególnym naciskiem na wirtualną rzeczywistość (VR). Realizuję także projekty z zakresu wideo."
                        data-en="Independent game development studio and B2B services. Experienced in shipping titles across PC (Steam), PlayStation, and Meta Quest — with a strong focus on Virtual Reality (VR). I also take on video production projects.">
                        Niezależne studio gamedev oraz usługi B2B. Posiadam doświadczenie w wydawaniu gier na PC (Steam), PlayStation oraz Meta Quest — ze szczególnym naciskiem na wirtualną rzeczywistość (VR). Realizuję także projekty z zakresu wideo.
                     </p>
                 </section>
 
-                <div class="section-label" data-pl="OBSZARY DZIAŁALNOŚCI:" data-en="CORE AREAS:">
-                    OBSZARY DZIAŁALNOŚCI:
-                </div>
+                <div class="section-label" data-pl="OBSZARY DZIAŁALNOŚCI:" data-en="CORE AREAS:">OBSZARY DZIAŁALNOŚCI:</div>
 
                 <section class="pillars-grid">
                     <article class="pillar-card">
                         <div>
-                            <span class="pillar-num">01 // CO-DEV & B2B</span>
+                            <span class="pillar-num">01 // CO-DEV &amp; B2B</span>
                             <h2 class="pillar-title" data-pl="Zewnętrzne Projekty" data-en="External Projects">Zewnętrzne Projekty</h2>
-                            <p class="pillar-text" 
-                               data-pl="Wsparcie produkcyjne, zapewnianie jakości (QA) oraz rozwój tytułów VR." 
+                            <p class="pillar-text"
+                               data-pl="Wsparcie produkcyjne, zapewnianie jakości (QA) oraz rozwój tytułów VR."
                                data-en="Production support, quality assurance (QA), and VR title development.">
                                Wsparcie produkcyjne, zapewnianie jakości (QA) oraz rozwój tytułów VR.
                             </p>
@@ -2075,8 +2264,8 @@
                         <div>
                             <span class="pillar-num">02 // INDIE GAMES</span>
                             <h2 class="pillar-title" data-pl="Autorskie Gry" data-en="Original Games">Autorskie Gry</h2>
-                            <p class="pillar-text" 
-                               data-pl="Mniejsze, tworzone z pasją projekty, oferujące rozgrywkę, w którą wierzę i w którą sam chętnie bym zagrał." 
+                            <p class="pillar-text"
+                               data-pl="Mniejsze, tworzone z pasją projekty, oferujące rozgrywkę, w którą wierzę i w którą sam chętnie bym zagrał."
                                data-en="Smaller, passion-driven projects offering gameplay I truly believe in and would love to play myself.">
                                Mniejsze, tworzone z pasją projekty, oferujące rozgrywkę, w którą wierzę i w którą sam chętnie bym zagrał.
                             </p>
@@ -2086,10 +2275,10 @@
 
                     <article class="pillar-card">
                         <div>
-                            <span class="pillar-num">03 // MEDIA & INNE</span>
+                            <span class="pillar-num" data-pl="03 // MEDIA &amp; INNE" data-en="03 // MEDIA &amp; OTHER">03 // MEDIA &amp; INNE</span>
                             <h2 class="pillar-title" data-pl="Inne Działalności" data-en="Other Activities">Inne Działalności</h2>
-                            <p class="pillar-text" 
-                               data-pl="Publicystyka technologiczna, recenzje, a także inne projekty spoza branży gier." 
+                            <p class="pillar-text"
+                               data-pl="Publicystyka technologiczna, recenzje, a także inne projekty spoza branży gier."
                                data-en="Tech journalism, reviews, as well as other projects beyond the video game industry.">
                                Publicystyka technologiczna, recenzje, a także inne projekty spoza branży gier.
                             </p>
@@ -2101,38 +2290,33 @@
                 <section class="socials-banner">
                     <div class="socials-info">
                         <h3 data-pl="Kulisy pracy" data-en="Behind the scenes">Kulisy pracy</h3>
-                        <p data-pl="Śledź postępy nad nowymi projektami oraz pozostałe materiały wideo w moich mediach społecznościowych." 
+                        <p data-pl="Śledź postępy nad nowymi projektami oraz pozostałe materiały wideo w moich mediach społecznościowych."
                            data-en="Follow progress on new projects and other video content across my social channels.">
                            Śledź postępy nad nowymi projektami oraz pozostałe materiały wideo w moich mediach społecznościowych.
                         </p>
                     </div>
                     <div class="social-buttons">
                         <a href="https://www.youtube.com/@PisulaGames" target="_blank" rel="noopener noreferrer" class="social-btn">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-                            </svg>
+                            <svg aria-hidden="true"><use href="#icon-yt"></use></svg>
                             <span>YouTube</span>
                         </a>
                         <a href="https://www.instagram.com/pisulagames" target="_blank" rel="noopener noreferrer" class="social-btn">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                            </svg>
+                            <svg aria-hidden="true"><use href="#icon-ig"></use></svg>
                             <span>Instagram</span>
                         </a>
                     </div>
                 </section>
-
             </div>
 
             <div id="o-mnie" class="page-view">
 
                 <div class="page-header">
-                    <span class="page-tag" data-pl="O MNIE // PROFIL & DOŚWIADCZENIE" data-en="ABOUT ME // PROFILE & EXPERIENCE">
-                        O MNIE // PROFIL & DOŚWIADCZENIE
+                    <span class="page-tag" data-pl="O MNIE // PROFIL &amp; DOŚWIADCZENIE" data-en="ABOUT ME // PROFILE &amp; EXPERIENCE">
+                        O MNIE // PROFIL &amp; DOŚWIADCZENIE
                     </span>
                     <h1 class="page-title" data-pl="O mnie" data-en="About Me">O mnie</h1>
-                    <p class="page-lead" 
-                       data-pl="Gracz, producent gier VR, pasjonat technologii i niezależny twórca. Poznaj moje zaplecze produkcyjne, wykształcenie oraz narzędzia i sprzęt, na których pracuję na co dzień." 
+                    <p class="page-lead"
+                       data-pl="Gracz, producent gier VR, pasjonat technologii i niezależny twórca. Poznaj moje zaplecze produkcyjne, wykształcenie oraz narzędzia i sprzęt, na których pracuję na co dzień."
                        data-en="Gamer, VR game producer, tech enthusiast, and independent creator. Explore my production background, education, and the tools and hardware I work with every day.">
                        Gracz, producent gier VR, pasjonat technologii i niezależny twórca. Poznaj moje zaplecze produkcyjne, wykształcenie oraz narzędzia i sprzęt, na których pracuję na co dzień.
                     </p>
@@ -2140,7 +2324,7 @@
 
                 <section class="about-intro-grid">
                     <div class="about-photo-card">
-                        <img src="assets/o-mnie.jpg" loading="lazy" alt="Konrad Pisula" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');">
+                        <img src="assets/o-mnie.jpg" loading="lazy" decoding="async" alt="Konrad Pisula" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');">
                         <span class="img-placeholder-label">[ assets/o-mnie.jpg ]</span>
                     </div>
 
@@ -2150,9 +2334,9 @@
                             <h2 class="pillar-title">Konrad Pisula</h2>
                         </div>
                         <div class="about-bio-body">
-                            <p data-pl="Z grami wideo jestem związany od najmłodszych lat — wychowany zarówno na PC, jak i na konsolach. Wciąż aktywnie gram, śledzę branżę i dobrze orientuję się w aktualnych trendach. Posiadam ponad 5-letnie doświadczenie w produkcji gier, a najlepiej czuję się w środowisku wirtualnej rzeczywistości (VR), z którym pracuję od samego początku swojej kariery."
-                               data-en="I have been connected with video games from an early age — raised on both PC and consoles. Still an active gamer, I closely follow the industry and stay up to date with current trends. I bring over 5 years of experience in game production, feeling most at home in Virtual Reality (VR), which I have been working with since the very start of my career.">
-                               Z grami wideo jestem związany od najmłodszych lat — wychowany zarówno na PC, jak i na konsolach. Wciąż aktywnie gram, śledzę branżę i dobrze orientuję się w aktualnych trendach. Posiadam ponad 5-letnie doświadczenie w produkcji gier, a najlepiej czuję się w środowisku wirtualnej rzeczywistości (VR), z którym pracuję od samego początku swojej kariery.
+                            <p data-pl="Z grami wideo jestem związany od najmłodszych lat — wychowany zarówno na PC, jak i na konsolach. Wciąż aktywnie gram, śledzę branżę i dobrze orientuję się w aktualnych trendach. Posiadam ponad <span class='exp-years'>5</span>-letnie doświadczenie w produkcji gier, a najlepiej czuję się w środowisku wirtualnej rzeczywistości (VR), z którym pracuję od samego początku swojej kariery."
+                               data-en="I have been connected with video games from an early age — raised on both PC and consoles. Still an active gamer, I closely follow the industry and stay up to date with current trends. I bring over <span class='exp-years'>5</span> years of experience in game production, feeling most at home in Virtual Reality (VR), which I have been working with since the very start of my career.">
+                               Z grami wideo jestem związany od najmłodszych lat — wychowany zarówno na PC, jak i na konsolach. Wciąż aktywnie gram, śledzę branżę i dobrze orientuję się w aktualnych trendach. Posiadam ponad <span class="exp-years">5</span>-letnie doświadczenie w produkcji gier, a najlepiej czuję się w środowisku wirtualnej rzeczywistości (VR), z którym pracuję od samego początku swojej kariery.
                             </p>
                             <p data-pl="Poza komercyjnymi produkcjami rozwijam autorskie projekty indie, piszę o nowych technologiach oraz tworzę materiały wideo."
                                data-en="Beyond commercial productions, I develop original indie projects, write about new technologies, and create video content.">
@@ -2163,13 +2347,12 @@
                 </section>
 
                 <div class="cards-grid-2">
-
                     <article class="pillar-card">
                         <div>
                             <span class="pillar-num">02 // EXPERIENCE</span>
                             <h2 class="pillar-title" data-pl="Doświadczenie zawodowe" data-en="Work Experience">Doświadczenie zawodowe</h2>
-                            <p class="pillar-text" 
-                               data-pl="Swoją drogę w gamedevie zaczynałem od testów i zapewniania jakości (QA), szybko obejmując stanowisko QA Leada. Następnie skoncentrowałem się na obszarze produkcyjnym i zostałem producentem. Mam na koncie pełne cykle produkcyjne oraz wydania tytułów na Meta Quest, PlayStation VR2 i Steam — od organizacji pracy zespołów i backlogu po certyfikację platformową oraz aktualizacje popremierowe." 
+                            <p class="pillar-text"
+                               data-pl="Swoją drogę w gamedevie zaczynałem od testów i zapewniania jakości (QA), szybko obejmując stanowisko QA Leada. Następnie skoncentrowałem się na obszarze produkcyjnym i zostałem producentem. Mam na koncie pełne cykle produkcyjne oraz wydania tytułów na Meta Quest, PlayStation VR2 i Steam — od organizacji pracy zespołów i backlogu po certyfikację platformową oraz aktualizacje popremierowe."
                                data-en="I started my career in game development in quality assurance (QA), quickly stepping into the QA Lead role before shifting focus to production and becoming a Producer. I have overseen full production cycles and launches across Meta Quest, PlayStation VR2, and Steam — from team coordination and backlog management to platform certification and post-launch updates.">
                                Swoją drogę w gamedevie zaczynałem od testów i zapewniania jakości (QA), szybko obejmując stanowisko QA Leada. Następnie skoncentrowałem się na obszarze produkcyjnym i zostałem producentem. Mam na koncie pełne cykle produkcyjne oraz wydania tytułów na Meta Quest, PlayStation VR2 i Steam — od organizacji pracy zespołów i backlogu po certyfikację platformową oraz aktualizacje popremierowe.
                             </p>
@@ -2178,16 +2361,15 @@
 
                     <article class="pillar-card">
                         <div>
-                            <span class="pillar-num">03 // B2B & STUDIO</span>
+                            <span class="pillar-num">03 // B2B &amp; STUDIO</span>
                             <h2 class="pillar-title" data-pl="Działalność B2B" data-en="B2B Business">Działalność B2B</h2>
-                            <p class="pillar-text" 
-                               data-pl="Pod koniec 2026 roku otworzyłem własną działalność gospodarczą pod szyldem Konrad Pisula Games, stawiając na większą niezależność i elastyczny model współpracy B2B. W ramach swojej firmy wspieram zewnętrzne studia w produkcji gier i organizacji procesów QA, konsultacjach VR oraz działaniach marketingowych, a także realizuję autorskie gry indie i zlecenia wideo." 
+                            <p class="pillar-text"
+                               data-pl="Pod koniec 2026 roku otworzyłem własną działalność gospodarczą pod szyldem Konrad Pisula Games, stawiając na większą niezależność i elastyczny model współpracy B2B. W ramach swojej firmy wspieram zewnętrzne studia w produkcji gier i organizacji procesów QA, konsultacjach VR oraz działaniach marketingowych, a także realizuję autorskie gry indie i zlecenia wideo."
                                data-en="In late 2026, I established my own business under the Konrad Pisula Games banner, focusing on greater independence and a flexible B2B collaboration model. Through my company, I support external studios with game production and QA pipeline setup, VR consulting, and marketing initiatives, alongside developing original indie games and video projects.">
                                Pod koniec 2026 roku otworzyłem własną działalność gospodarczą pod szyldem Konrad Pisula Games, stawiając na większą niezależność i elastyczny model współpracy B2B. W ramach swojej firmy wspieram zewnętrzne studia w produkcji gier i organizacji procesów QA, konsultacjach VR oraz działaniach marketingowych, a także realizuję autorskie gry indie i zlecenia wideo.
                             </p>
                         </div>
                     </article>
-
                 </div>
 
                 <div class="about-bento-grid">
@@ -2197,32 +2379,41 @@
                             <span class="pillar-num">04 // EDUCATION</span>
                             <h2 class="pillar-title" data-pl="Edukacja" data-en="Education">Edukacja</h2>
                             <div class="edu-list">
-                                <div class="edu-item">
-                                    <div class="edu-header">
-                                        <div class="edu-title" data-pl="Wyższa Szkoła Technologii Informatycznych w Katowicach" data-en="University of Information Technology in Katowice">Wyższa Szkoła Technologii Informatycznych w Katowicach</div>
-                                        <span class="edu-period" data-pl="09.2018 — 05.2022" data-en="Sep 2018 — May 2022">09.2018 — 05.2022</span>
-                                    </div>
-                                    <div class="edu-degree" data-pl="Studia wyższe licencjackie — Grafika komputerowa" data-en="Bachelor's Degree — Computer Graphics">Studia wyższe licencjackie — Grafika komputerowa</div>
-                                    <div class="edu-meta" data-pl="Specjalizacja: Projektowanie gier wideo i wirtualnej rzeczywistości." data-en="Specialization: Video Game & Virtual Reality Design.">Specjalizacja: Projektowanie gier wideo i wirtualnej rzeczywistości.</div>
-                                    <div class="edu-thesis" 
-                                         data-pl="<strong>Praca licencjacka:</strong> „Przemysł gier komputerowych a niepełnosprawni gracze. Ułatwienia i przeszkody w dostępie do gier wideo.”" 
-                                         data-en="<strong>Bachelor's thesis:</strong> &ldquo;The Video Game Industry and Gamers with Disabilities. Accessibility Features and Barriers in Video Games.&rdquo;">
-                                         <strong>Praca licencjacka:</strong> „Przemysł gier komputerowych a niepełnosprawni gracze. Ułatwienia i przeszkody w dostępie do gier wideo.”
+                                <div class="edu-group">
+                                    <span class="edu-level-label" data-pl="Wykształcenie wyższe" data-en="Higher Education">Wykształcenie wyższe</span>
+                                    <div class="edu-item">
+                                        <div class="edu-header">
+                                            <div class="edu-title" data-pl="Wyższa Szkoła Technologii Informatycznych w Katowicach" data-en="University of Information Technology in Katowice">Wyższa Szkoła Technologii Informatycznych w Katowicach</div>
+                                            <span class="edu-period" data-pl="09.2018 — 05.2022" data-en="Sep 2018 — May 2022">09.2018 — 05.2022</span>
+                                        </div>
+                                        <div class="edu-degree" data-pl="Studia licencjackie — Grafika komputerowa" data-en="Bachelor's Degree — Computer Graphics">Studia licencjackie — Grafika komputerowa</div>
+                                        <div class="edu-meta" data-pl="Specjalizacja: Projektowanie gier wideo i wirtualnej rzeczywistości." data-en="Specialization: Video Game &amp; Virtual Reality Design.">Specjalizacja: Projektowanie gier wideo i wirtualnej rzeczywistości.</div>
+                                        <div class="edu-thesis">
+                                            <strong data-pl="Praca licencjacka:" data-en="Bachelor's thesis:">Praca licencjacka:</strong>
+                                            <a href="assets/Konrad%20Pisula%20-%20Praca%20licencjacka.pdf" target="_blank" rel="noopener noreferrer" class="edu-thesis-link"
+                                               data-pl="„Przemysł gier komputerowych a niepełnosprawni gracze. Ułatwienia i przeszkody w dostępie do gier wideo.”"
+                                               data-en="&ldquo;The Video Game Industry and Gamers with Disabilities. Accessibility Features and Barriers in Video Games.&rdquo;">
+                                               „Przemysł gier komputerowych a niepełnosprawni gracze. Ułatwienia i przeszkody w dostępie do gier wideo.”
+                                            </a>
+                                        </div>
                                     </div>
                                 </div>
 
-                                <div class="edu-item">
-                                    <div class="edu-header">
-                                        <div class="edu-title" data-pl="Technikum Informatyczne — CKZiU w Jaworznie" data-en="IT Technical Secondary School — CKZiU in Jaworzno">Technikum Informatyczne — CKZiU w Jaworznie</div>
-                                        <span class="edu-period" data-pl="09.2014 — 05.2018" data-en="Sep 2014 — May 2018">09.2014 — 05.2018</span>
+                                <div class="edu-group">
+                                    <span class="edu-level-label" data-pl="Wykształcenie średnie" data-en="Secondary Education">Wykształcenie średnie</span>
+                                    <div class="edu-item">
+                                        <div class="edu-header">
+                                            <div class="edu-title" data-pl="Technikum Informatyczne — CKZiU w Jaworznie" data-en="IT Technical Secondary School — CKZiU in Jaworzno">Technikum Informatyczne — CKZiU w Jaworznie</div>
+                                            <span class="edu-period" data-pl="09.2014 — 05.2018" data-en="Sep 2014 — May 2018">09.2014 — 05.2018</span>
+                                        </div>
+                                        <div class="edu-degree" data-pl="Tytuł zawodowy: Technik informatyk" data-en="Vocational Title: Certified IT Technician">Tytuł zawodowy: Technik informatyk</div>
+                                        <div class="edu-meta" data-pl="Uzyskany po zdaniu wszystkich trzech państwowych egzaminów potwierdzających kwalifikacje w zawodzie:" data-en="Earned after passing all three state vocational qualification exams:">Uzyskany po zdaniu wszystkich trzech państwowych egzaminów potwierdzających kwalifikacje w zawodzie:</div>
+                                        <ul class="edu-qual-list">
+                                            <li data-pl="<strong>E.12</strong> — montaż i eksploatacja komputerów osobistych oraz urządzeń peryferyjnych" data-en="<strong>E.12</strong> — PC hardware assembly, maintenance, and peripherals"><strong>E.12</strong> — montaż i eksploatacja komputerów osobistych oraz urządzeń peryferyjnych</li>
+                                            <li data-pl="<strong>E.13</strong> — projektowanie lokalnych sieci komputerowych i administrowanie sieciami" data-en="<strong>E.13</strong> — local area network design and administration"><strong>E.13</strong> — projektowanie lokalnych sieci komputerowych i administrowanie sieciami</li>
+                                            <li data-pl="<strong>E.14</strong> — tworzenie aplikacji internetowych i baz danych oraz administrowanie bazami" data-en="<strong>E.14</strong> — web application and database development and administration"><strong>E.14</strong> — tworzenie aplikacji internetowych i baz danych oraz administrowanie bazami</li>
+                                        </ul>
                                     </div>
-                                    <div class="edu-degree" data-pl="Tytuł zawodowy: Technik informatyk" data-en="Vocational Title: Certified IT Technician">Tytuł zawodowy: Technik informatyk</div>
-                                    <div class="edu-meta" data-pl="Uzyskany po zdaniu wszystkich trzech państwowych egzaminów potwierdzających kwalifikacje w zawodzie:" data-en="Earned after passing all three state vocational qualification exams:">Uzyskany po zdaniu wszystkich trzech państwowych egzaminów potwierdzających kwalifikacje w zawodzie:</div>
-                                    <ul class="edu-qual-list">
-                                        <li data-pl="<strong>E.12</strong> — montaż i eksploatacja komputerów osobistych oraz urządzeń peryferyjnych" data-en="<strong>E.12</strong> — PC hardware assembly, maintenance, and peripherals"><strong>E.12</strong> — montaż i eksploatacja komputerów osobistych oraz urządzeń peryferyjnych</li>
-                                        <li data-pl="<strong>E.13</strong> — projektowanie lokalnych sieci komputerowych i administrowanie sieciami" data-en="<strong>E.13</strong> — local area network design and administration"><strong>E.13</strong> — projektowanie lokalnych sieci komputerowych i administrowanie sieciami</li>
-                                        <li data-pl="<strong>E.14</strong> — tworzenie aplikacji internetowych i baz danych oraz administrowanie bazami" data-en="<strong>E.14</strong> — web application and database development and administration"><strong>E.14</strong> — tworzenie aplikacji internetowych i baz danych oraz administrowanie bazami</li>
-                                    </ul>
                                 </div>
                             </div>
                         </div>
@@ -2230,11 +2421,11 @@
 
                     <article class="pillar-card">
                         <div>
-                            <span class="pillar-num">05 // SOFTWARE & TOOLS</span>
+                            <span class="pillar-num">05 // SOFTWARE &amp; TOOLS</span>
                             <h2 class="pillar-title" data-pl="Znane oprogramowanie" data-en="Known Software">Znane oprogramowanie</h2>
 
                             <div class="tools-group">
-                                <span class="tools-group-label" data-pl="Produkcja & QA" data-en="Production & QA">Produkcja & QA</span>
+                                <span class="tools-group-label" data-pl="Produkcja &amp; QA" data-en="Production &amp; QA">Produkcja &amp; QA</span>
                                 <div class="tag-list">
                                     <span class="badge">Jira</span>
                                     <span class="badge">Confluence</span>
@@ -2244,7 +2435,7 @@
                             </div>
 
                             <div class="tools-group">
-                                <span class="tools-group-label" data-pl="Silniki & Narzędzia Dev" data-en="Engines & Dev Tools">Silniki & Narzędzia Dev</span>
+                                <span class="tools-group-label" data-pl="Silniki &amp; Narzędzia Dev" data-en="Engines &amp; Dev Tools">Silniki &amp; Narzędzia Dev</span>
                                 <div class="tag-list">
                                     <span class="badge">Unity</span>
                                     <span class="badge">Unreal Engine</span>
@@ -2254,7 +2445,7 @@
                             </div>
 
                             <div class="tools-group">
-                                <span class="tools-group-label" data-pl="Grafika & Wideo" data-en="Graphics & Video">Grafika & Wideo</span>
+                                <span class="tools-group-label" data-pl="Grafika &amp; Wideo" data-en="Graphics &amp; Video">Grafika &amp; Wideo</span>
                                 <div class="tag-list">
                                     <span class="badge">DaVinci Resolve</span>
                                     <span class="badge">Adobe Photoshop</span>
@@ -2266,8 +2457,8 @@
 
                     <article class="pillar-card">
                         <div>
-                            <span class="pillar-num">06 // HARDWARE & TEST LAB</span>
-                            <h2 class="pillar-title" data-pl="Sprzęt i zaplecze testowe" data-en="Work & Testing Hardware">Sprzęt i zaplecze testowe</h2>
+                            <span class="pillar-num">06 // HARDWARE &amp; TEST LAB</span>
+                            <h2 class="pillar-title" data-pl="Sprzęt i zaplecze testowe" data-en="Work &amp; Testing Hardware">Sprzęt i zaplecze testowe</h2>
 
                             <div class="hardware-groups">
                                 <div>
@@ -2284,7 +2475,7 @@
                                 </div>
 
                                 <div>
-                                    <span class="hardware-group-label" data-pl="Konsole & Handheldy" data-en="Consoles & Handhelds">Konsole & Handheldy</span>
+                                    <span class="hardware-group-label" data-pl="Konsole &amp; Handheldy" data-en="Consoles &amp; Handhelds">Konsole &amp; Handheldy</span>
                                     <ul class="hardware-list">
                                         <li>
                                             <span>Steam Deck</span>
@@ -2297,10 +2488,10 @@
                                 </div>
 
                                 <div>
-                                    <span class="hardware-group-label" data-pl="Gogle VR & Kontrolery" data-en="VR Headsets & Controllers">Gogle VR & Kontrolery</span>
+                                    <span class="hardware-group-label" data-pl="Gogle VR &amp; Kontrolery" data-en="VR Headsets &amp; Controllers">Gogle VR &amp; Kontrolery</span>
                                     <ul class="hardware-list">
                                         <li>
-                                            <span>Meta Quest 2 & Meta Quest 3</span>
+                                            <span>Meta Quest 2 &amp; Meta Quest 3</span>
                                         </li>
                                         <li>
                                             <span data-pl="Kontrolery wiodących platform" data-en="Controllers for all major platforms">Kontrolery wiodących platform</span>
@@ -2314,10 +2505,51 @@
 
                 </div>
 
+                <article class="pillar-card about-gear-card">
+                    <div>
+                        <span class="pillar-num">07 // PHOTO &amp; VIDEO GEAR</span>
+                        <h2 class="pillar-title" data-pl="Sprzęt Foto &amp; Wideo" data-en="Photo &amp; Video Gear">Sprzęt Foto &amp; Wideo</h2>
+
+                        <div class="gear-grid-3">
+                            <div>
+                                <span class="hardware-group-label" data-pl="Aparat &amp; Obiektywy" data-en="Camera &amp; Lenses">Aparat &amp; Obiektywy</span>
+                                <ul class="hardware-list">
+                                    <li>
+                                        <span>Fujifilm X-S20</span>
+                                        <div class="hardware-sub">- Fujinon XF 16-50mm</div>
+                                        <div class="hardware-sub">- Viltrox 56mm f/1.7</div>
+                                        <div class="hardware-sub">- Tamron 80-200mm</div>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <span class="hardware-group-label" data-pl="Kamera &amp; Audio" data-en="Camera &amp; Audio">Kamera &amp; Audio</span>
+                                <ul class="hardware-list">
+                                    <li>
+                                        <span>DJI Osmo Nano</span>
+                                        <div class="hardware-sub" data-pl="Zestaw mikrofonów DJI Mic Mini" data-en="DJI Mic Mini microphone kit">Zestaw mikrofonów DJI Mic Mini</div>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <span class="hardware-group-label" data-pl="Dron" data-en="Drone">Dron</span>
+                                <ul class="hardware-list">
+                                    <li>
+                                        <span>DJI Mini 3</span>
+                                        <div class="hardware-sub" data-pl="Kompaktowy dron 4K" data-en="Compact 4K drone">Kompaktowy dron 4K</div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
                 <section class="socials-banner">
                     <div class="socials-info">
                         <h3 data-pl="Porozmawiajmy o współpracy" data-en="Let's talk about working together">Porozmawiajmy o współpracy</h3>
-                        <p data-pl="Szukasz wsparcia produkcyjnego, konsultacji VR lub chcesz zrealizować wspólny projekt? Przejdź do zakładki kontakt." 
+                        <p data-pl="Szukasz wsparcia produkcyjnego, konsultacji VR lub chcesz zrealizować wspólny projekt? Przejdź do zakładki kontakt."
                            data-en="Looking for production support, VR consulting, or want to collaborate on a project? Head over to the contact tab.">
                            Szukasz wsparcia produkcyjnego, konsultacji VR lub chcesz zrealizować wspólny projekt? Przejdź do zakładki kontakt.
                         </p>
@@ -2334,30 +2566,28 @@
                         PORTFOLIO // WSPÓŁPRACA ZE STUDIAMI
                     </span>
                     <h1 class="page-title" data-pl="Zewnętrzne Projekty" data-en="External Projects">Zewnętrzne Projekty</h1>
-                    <p class="page-lead" 
-                       data-pl="Wspieram zewnętrzne studia w tworzeniu, testowaniu i wydawaniu gier. Poniżej znajdziesz moje główne obszary kompetencji oraz oś czasu z dotychczasowymi projektami." 
+                    <p class="page-lead"
+                       data-pl="Wspieram zewnętrzne studia w tworzeniu, testowaniu i wydawaniu gier. Poniżej znajdziesz moje główne obszary kompetencji oraz oś czasu z dotychczasowymi projektami."
                        data-en="I support external studios in developing, testing, and publishing games. Below you will find my core competencies and a timeline of past projects and roles.">
                        Wspieram zewnętrzne studia w tworzeniu, testowaniu i wydawaniu gier. Poniżej znajdziesz moje główne obszary kompetencji oraz oś czasu z dotychczasowymi projektami.
                     </p>
                 </div>
 
-                <div class="section-label" data-pl="GŁÓWNE KOMPETENCJE GAMEDEV:" data-en="CORE GAMEDEV ROLES:">
-                    GŁÓWNE KOMPETENCJE GAMEDEV:
-                </div>
+                <div class="section-label" data-pl="GŁÓWNE KOMPETENCJE GAMEDEV:" data-en="CORE GAMEDEV ROLES:">GŁÓWNE KOMPETENCJE GAMEDEV:</div>
 
                 <div class="roles-grid">
                     <article class="pillar-card">
                         <div>
                             <span class="pillar-num">01 // PROD</span>
                             <h2 class="pillar-title" data-pl="Producent" data-en="Producer">Producent</h2>
-                            <p class="pillar-text role-desc-full" 
-                               data-pl="Prowadzenie projektów od pre-produkcji po wydanie (Steam, PS, Meta Quest) i wsparcie popremierowe." 
+                            <p class="pillar-text role-desc-full"
+                               data-pl="Prowadzenie projektów od pre-produkcji po wydanie (Steam, PS, Meta Quest) i wsparcie popremierowe."
                                data-en="Leading projects from pre-production to store release (Steam, PS, Meta Quest) and post-launch updates.">
                                Prowadzenie projektów od pre-produkcji po wydanie (Steam, PS, Meta Quest) i wsparcie popremierowe.
                             </p>
-                            <p class="role-desc-short" 
-                               data-pl="Zarządzanie produkcją, kamienie milowe i wydania gier." 
-                               data-en="Production management, milestones & releases.">
+                            <p class="role-desc-short"
+                               data-pl="Zarządzanie produkcją, kamienie milowe i wydania gier."
+                               data-en="Production management, milestones &amp; releases.">
                                Zarządzanie produkcją, kamienie milowe i wydania gier.
                             </p>
                         </div>
@@ -2367,14 +2597,14 @@
                         <div>
                             <span class="pillar-num">02 // QA</span>
                             <h2 class="pillar-title" data-pl="QA" data-en="QA">QA</h2>
-                            <p class="pillar-text role-desc-full" 
-                               data-pl="Testy funkcjonalne, weryfikacja wydajności i komfortu w VR, LQA oraz przygotowanie gier pod certyfikację platformową." 
+                            <p class="pillar-text role-desc-full"
+                               data-pl="Testy funkcjonalne, weryfikacja wydajności i komfortu w VR, LQA oraz przygotowanie gier pod certyfikację platformową."
                                data-en="Functional testing, performance and comfort verification in VR, linguistic QA (LQA), and platform certification readiness.">
                                Testy funkcjonalne, weryfikacja wydajności i komfortu w VR, LQA oraz przygotowanie gier pod certyfikację platformową.
                             </p>
-                            <p class="role-desc-short" 
-                               data-pl="Testy funkcjonalne, LQA, wydajność VR i certyfikacja." 
-                               data-en="Functional QA, LQA, VR performance & cert.">
+                            <p class="role-desc-short"
+                               data-pl="Testy funkcjonalne, LQA, wydajność VR i certyfikacja."
+                               data-en="Functional QA, LQA, VR performance &amp; cert.">
                                Testy funkcjonalne, LQA, wydajność VR i certyfikacja.
                             </p>
                         </div>
@@ -2384,29 +2614,27 @@
                         <div>
                             <span class="pillar-num">03 // OTHER</span>
                             <h2 class="pillar-title" data-pl="Inne" data-en="Other">Inne</h2>
-                            <p class="pillar-text role-desc-full" 
-                               data-pl="Działania marketingowe, takie jak zwiastuny, devlogi i rolki, a także designowanie mechanik." 
+                            <p class="pillar-text role-desc-full"
+                               data-pl="Działania marketingowe, takie jak zwiastuny, devlogi i rolki, a także designowanie mechanik."
                                data-en="Marketing materials such as trailers, devlogs, and reels, as well as gameplay mechanics design.">
                                Działania marketingowe, takie jak zwiastuny, devlogi i rolki, a także designowanie mechanik.
                             </p>
-                            <p class="role-desc-short" 
-                               data-pl="Zwiastuny, devlogi, rolki i design mechanik." 
-                               data-en="Trailers, devlogs, reels & mechanics design.">
+                            <p class="role-desc-short"
+                               data-pl="Zwiastuny, devlogi, rolki i design mechanik."
+                               data-en="Trailers, devlogs, reels &amp; mechanics design.">
                                Zwiastuny, devlogi, rolki i design mechanik.
                             </p>
                         </div>
                     </article>
                 </div>
 
-                <div class="section-label" data-pl="OŚ CZASU // PROJEKTY I STANOWISKA:" data-en="TIMELINE // PROJECTS & ROLES:">
-                    OŚ CZASU // PROJEKTY I STANOWISKA:
-                </div>
+                <div class="section-label" data-pl="OŚ CZASU // PROJEKTY I STANOWISKA:" data-en="TIMELINE // PROJECTS &amp; ROLES:">OŚ CZASU // PROJEKTY I STANOWISKA:</div>
 
                 <div class="timeline">
 
                     <a href="#projekt-lightkeepers" class="timeline-item studio-spectral">
                         <div class="timeline-thumb">
-                            <img src="assets/lightkeepers.jpg" loading="lazy" alt="The Lightkeepers" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');">
+                            <img src="assets/lightkeepers.jpg" loading="lazy" decoding="async" alt="The Lightkeepers" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');">
                             <span class="img-placeholder-label">[ assets/lightkeepers.jpg // 16:9 ]</span>
                         </div>
                         <div class="timeline-header">
@@ -2432,8 +2660,8 @@
                             <span class="platform-pill">Meta Quest</span>
                         </div>
 
-                        <p class="timeline-desc" 
-                           data-pl="Kooperacyjna gra akcji VR wydana w sklepie Meta Quest. Pełne prowadzenie produkcji, koordynacja zespołu, rozwój mechanik oraz wydanie dużych aktualizacji popremierowych." 
+                        <p class="timeline-desc"
+                           data-pl="Kooperacyjna gra akcji VR wydana w sklepie Meta Quest. Pełne prowadzenie produkcji, koordynacja zespołu, rozwój mechanik oraz wydanie dużych aktualizacji popremierowych."
                            data-en="Multiplayer co-op VR action game released on the Meta Quest store. End-to-end production management, team coordination, mechanics development, and major post-launch updates.">
                            Kooperacyjna gra akcji VR wydana w sklepie Meta Quest. Pełne prowadzenie produkcji, koordynacja zespołu, rozwój mechanik oraz wydanie dużych aktualizacji popremierowych.
                         </p>
@@ -2450,7 +2678,7 @@
 
                     <a href="#projekt-mdns" class="timeline-item studio-spectral">
                         <div class="timeline-thumb">
-                            <img src="assets/mdns.jpg" loading="lazy" alt="Medieval Dynasty New Settlement" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');">
+                            <img src="assets/mdns.jpg" loading="lazy" decoding="async" alt="Medieval Dynasty New Settlement" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');">
                             <span class="img-placeholder-label">[ assets/mdns.jpg // 16:9 ]</span>
                         </div>
                         <div class="timeline-header">
@@ -2466,7 +2694,7 @@
                         </div>
                         <h3 class="timeline-title">Medieval Dynasty New Settlement</h3>
                         <div class="timeline-role-org">
-                            <span class="timeline-role" data-pl="QA Lead & Associate Producer" data-en="QA Lead & Associate Producer">QA Lead & Associate Producer</span>
+                            <span class="timeline-role" data-pl="QA Lead &amp; Associate Producer" data-en="QA Lead &amp; Associate Producer">QA Lead &amp; Associate Producer</span>
                             <span>//</span>
                             <span class="studio-badge">Spectral Games</span>
                         </div>
@@ -2476,8 +2704,8 @@
                             <span class="platform-pill">Meta Quest</span>
                         </div>
 
-                        <p class="timeline-desc" 
-                           data-pl="Rozbudowany symulator przetrwania i budowania osady w VR. Nadzór nad zapewnianiem jakości (QA), wsparcie produkcyjne przy premierze oraz przy rozwoju trybu kooperacji." 
+                        <p class="timeline-desc"
+                           data-pl="Rozbudowany symulator przetrwania i budowania osady w VR. Nadzór nad zapewnianiem jakości (QA), wsparcie produkcyjne przy premierze oraz przy rozwoju trybu kooperacji."
                            data-en="Expansive VR survival and settlement-building simulator. Oversight of quality assurance (QA) and associate production support for the launch and co-op mode expansion.">
                            Rozbudowany symulator przetrwania i budowania osady w VR. Nadzór nad zapewnianiem jakości (QA), wsparcie produkcyjne przy premierze oraz przy rozwoju trybu kooperacji.
                         </p>
@@ -2494,7 +2722,7 @@
 
                     <a href="#projekt-bulletstorm" class="timeline-item studio-incuvo">
                         <div class="timeline-thumb">
-                            <img src="assets/bulletstorm-vr.jpg" loading="lazy" alt="Bulletstorm VR" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');">
+                            <img src="assets/bulletstorm-vr.jpg" loading="lazy" decoding="async" alt="Bulletstorm VR" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');">
                             <span class="img-placeholder-label">[ assets/bulletstorm-vr.jpg // 16:9 ]</span>
                         </div>
                         <div class="timeline-header">
@@ -2512,7 +2740,7 @@
                         <div class="timeline-role-org">
                             <span class="timeline-role" data-pl="QA Lead" data-en="QA Lead">QA Lead</span>
                             <span>//</span>
-                            <span class="studio-badge">Incuvo & People Can Fly</span>
+                            <span class="studio-badge">Incuvo &amp; People Can Fly</span>
                         </div>
 
                         <div class="platform-row">
@@ -2522,8 +2750,8 @@
                             <span class="platform-pill">PCVR</span>
                         </div>
 
-                        <p class="timeline-desc" 
-                           data-pl="Wieloplatformowa adaptacja kultowej strzelanki FPP na gogle wirtualnej rzeczywistości. Prowadzenie zespołu QA, koordynacja testów oraz certyfikacja na platformach Meta, Sony i Steam." 
+                        <p class="timeline-desc"
+                           data-pl="Wieloplatformowa adaptacja kultowej strzelanki FPP na gogle wirtualnej rzeczywistości. Prowadzenie zespołu QA, koordynacja testów oraz certyfikacja na platformach Meta, Sony i Steam."
                            data-en="Multi-platform VR adaptation of the cult FPP shooter. Leading the QA team, coordinating test cycles, and managing platform certification across Meta, Sony, and Steam.">
                            Wieloplatformowa adaptacja kultowej strzelanki FPP na gogle wirtualnej rzeczywistości. Prowadzenie zespołu QA, koordynacja testów oraz certyfikacja na platformach Meta, Sony i Steam.
                         </p>
@@ -2540,7 +2768,7 @@
 
                     <a href="#projekt-ghvr" class="timeline-item studio-incuvo">
                         <div class="timeline-thumb">
-                            <img src="assets/green-hell-vr.jpg" loading="lazy" alt="Green Hell VR" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');">
+                            <img src="assets/green-hell-vr.jpg" loading="lazy" decoding="async" alt="Green Hell VR" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');">
                             <span class="img-placeholder-label">[ assets/green-hell-vr.jpg // 16:9 ]</span>
                         </div>
                         <div class="timeline-header">
@@ -2568,8 +2796,8 @@
                             <span class="platform-pill">PSVR2</span>
                         </div>
 
-                        <p class="timeline-desc" 
-                           data-pl="Survival w amazońskiej dżungli przeniesiony do VR. Organizacja i prowadzenie procesów QA dla wersji PCVR oraz autonomicznej edycji na Meta Quest, wraz z aktualizacjami zawartości." 
+                        <p class="timeline-desc"
+                           data-pl="Survival w amazońskiej dżungli przeniesiony do VR. Organizacja i prowadzenie procesów QA dla wersji PCVR oraz autonomicznej edycji na Meta Quest, wraz z aktualizacjami zawartości."
                            data-en="Amazonian rainforest survival brought to VR. Structuring and leading QA pipelines for both the PCVR and standalone Meta Quest editions, including post-launch content updates.">
                            Survival w amazońskiej dżungli przeniesiony do VR. Organizacja i prowadzenie procesów QA dla wersji PCVR oraz autonomicznej edycji na Meta Quest, wraz z aktualizacjami zawartości.
                         </p>
@@ -2586,7 +2814,7 @@
 
                     <a href="#projekt-blairwitch" class="timeline-item studio-incuvo">
                         <div class="timeline-thumb">
-                            <img src="assets/blair-witch-vr.jpg" loading="lazy" alt="Blair Witch VR" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');">
+                            <img src="assets/blair-witch-vr.jpg" loading="lazy" decoding="async" alt="Blair Witch VR" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');">
                             <span class="img-placeholder-label">[ assets/blair-witch-vr.jpg // 16:9 ]</span>
                         </div>
                         <div class="timeline-header">
@@ -2608,8 +2836,8 @@
                             <span class="platform-pill">PSVR</span>
                         </div>
 
-                        <p class="timeline-desc" 
-                           data-pl="Psychologiczny horror w rzeczywistości wirtualnej. Koordynacja testów funkcjonalnych, weryfikacja komfortu VR oraz wsparcie certyfikacji na platformach Steam i PlayStation." 
+                        <p class="timeline-desc"
+                           data-pl="Psychologiczny horror w rzeczywistości wirtualnej. Koordynacja testów funkcjonalnych, weryfikacja komfortu VR oraz wsparcie certyfikacji na platformach Steam i PlayStation."
                            data-en="Psychological horror experience in virtual reality. Coordinating functional QA, VR comfort verification, and platform certification across Steam and PlayStation.">
                            Psychologiczny horror w rzeczywistości wirtualnej. Koordynacja testów funkcjonalnych, weryfikacja komfortu VR oraz wsparcie certyfikacji na platformach Steam i PlayStation.
                         </p>
@@ -2634,8 +2862,8 @@
                         KATALOG AUTORSKI // PISULA GAMES
                     </span>
                     <h1 class="page-title" data-pl="Moje Gry" data-en="My Games">Moje Gry</h1>
-                    <p class="page-lead" 
-                       data-pl="Autorskie produkcje niezależne. Kliknij w wybrany projekt, aby poznać szczegóły." 
+                    <p class="page-lead"
+                       data-pl="Autorskie produkcje niezależne. Kliknij w wybrany projekt, aby poznać szczegóły."
                        data-en="Original indie productions. Click on a project card to explore the details.">
                        Autorskie produkcje niezależne. Kliknij w wybrany projekt, aby poznać szczegóły.
                     </p>
@@ -2646,7 +2874,7 @@
                     <a href="#gra-project-paper" class="item-card">
                         <div>
                             <div class="card-thumb">
-                                <img src="assets/project-paper.jpg" loading="lazy" alt="Project: Paper" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');">
+                                <img src="assets/project-paper.jpg" loading="lazy" decoding="async" alt="Project: Paper" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');">
                                 <span class="img-placeholder-label">[ assets/project-paper.jpg // 16:9 ]</span>
                             </div>
                             <div class="card-meta">
@@ -2654,8 +2882,8 @@
                                 <span class="badge" data-pl="W PRODUKCJI" data-en="IN DEVELOPMENT">W PRODUKCJI</span>
                             </div>
                             <h2 class="pillar-title">Project: Paper</h2>
-                            <p class="pillar-text" 
-                               data-pl="Dynamiczny symulator cenzury prasowej na konsolę Playdate. Używaj fizycznej korbki do przewijania dokumentów i zamazywania tajnych informacji przed upływem czasu." 
+                            <p class="pillar-text"
+                               data-pl="Dynamiczny symulator cenzury prasowej na konsolę Playdate. Używaj fizycznej korbki do przewijania dokumentów i zamazywania tajnych informacji przed upływem czasu."
                                data-en="A fast-paced press censorship simulator for the Playdate console. Use the physical crank to scroll through documents and redact classified lines before the deadline.">
                                Dynamiczny symulator cenzury prasowej na konsolę Playdate. Używaj fizycznej korbki do przewijania dokumentów i zamazywania tajnych informacji przed upływem czasu.
                             </p>
@@ -2669,7 +2897,7 @@
                     <a href="#gra-clockwork" class="item-card">
                         <div>
                             <div class="card-thumb">
-                                <img src="assets/clockwork.jpg" loading="lazy" alt="Clock Work" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');">
+                                <img src="assets/clockwork.jpg" loading="lazy" decoding="async" alt="Clock Work" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');">
                                 <span class="img-placeholder-label">[ assets/clockwork.jpg // 16:9 ]</span>
                             </div>
                             <div class="card-meta">
@@ -2677,8 +2905,8 @@
                                 <span class="badge" data-pl="WYDANE" data-en="RELEASED">WYDANE</span>
                             </div>
                             <h2 class="pillar-title">Clock Work</h2>
-                            <p class="pillar-text" 
-                               data-pl="Projekt stworzony w ramach Xanderjam 5 wraz z grupą znajomych." 
+                            <p class="pillar-text"
+                               data-pl="Projekt stworzony w ramach Xanderjam 5 wraz z grupą znajomych."
                                data-en="A game jam project created during Xanderjam 5 together with a group of friends.">
                                Projekt stworzony w ramach Xanderjam 5 wraz z grupą znajomych.
                             </p>
@@ -2696,12 +2924,12 @@
             <div id="inne-dzialalnosci" class="page-view">
 
                 <div class="page-header">
-                    <span class="page-tag" data-pl="POZA KODEM // MEDIA I PROJEKTY POBOCZNE" data-en="BEYOND CODE // MEDIA & SIDE PROJECTS">
+                    <span class="page-tag" data-pl="POZA KODEM // MEDIA I PROJEKTY POBOCZNE" data-en="BEYOND CODE // MEDIA &amp; SIDE PROJECTS">
                         POZA KODEM // MEDIA I PROJEKTY POBOCZNE
                     </span>
                     <h1 class="page-title" data-pl="Inne Działalności" data-en="Other Activities">Inne Działalności</h1>
-                    <p class="page-lead" 
-                       data-pl="Gamedev to nie wszystko. Od lat zajmuję się również dziennikarstwem technologicznym, testowaniem sprzętu, a także tworzeniem materiałów wideo. Tu również jestem otwarty na współpracę." 
+                    <p class="page-lead"
+                       data-pl="Gamedev to nie wszystko. Od lat zajmuję się również dziennikarstwem technologicznym, testowaniem sprzętu, a także tworzeniem materiałów wideo. Tu również jestem otwarty na współpracę."
                        data-en="Gamedev is just one part of the story. For years I have also been involved in technology journalism, hardware testing, as well as video production. I am open to collaboration in these areas too.">
                        Gamedev to nie wszystko. Od lat zajmuję się również dziennikarstwem technologicznym, testowaniem sprzętu, a także tworzeniem materiałów wideo. Tu również jestem otwarty na współpracę.
                     </p>
@@ -2709,28 +2937,106 @@
 
                 <div class="cards-grid-2">
 
-                    <a href="https://www.tabletowo.pl/author/kpisula/" target="_blank" rel="noopener noreferrer" class="pillar-card">
+                    <article class="pillar-card activity-card">
                         <div>
                             <div class="card-meta">
                                 <span class="pillar-num">01 // TECH MEDIA</span>
                                 <span id="tabletowo-count-badge" class="stat-badge is-hidden"></span>
                             </div>
                             <h2 class="pillar-title">Tabletowo.pl</h2>
-                            <p class="pillar-text" 
-                               data-pl="Piszę tu głównie o nowej technologii. Artykuły, publicystyka oraz recenzje elektroniki użytkowej i gadżetów." 
+                            <p class="pillar-text"
+                               data-pl="Piszę tu głównie o nowej technologii. Artykuły, publicystyka oraz recenzje elektroniki użytkowej i gadżetów."
                                data-en="I write here mostly about new technology. Articles, opinion pieces, and reviews of consumer electronics and gadgets.">
                                Piszę tu głównie o nowej technologii. Artykuły, publicystyka oraz recenzje elektroniki użytkowej i gadżetów.
                             </p>
+                            <a href="https://www.tabletowo.pl/author/kpisula/" target="_blank" rel="noopener noreferrer" class="pillar-link" data-pl="ZOBACZ WSZYSTKIE PUBLIKACJE ->" data-en="VIEW ALL ARTICLES ->">ZOBACZ WSZYSTKIE PUBLIKACJE -></a>
                         </div>
-                        <span class="pillar-link" data-pl="ZOBACZ PUBLIKACJE ->" data-en="READ ARTICLES ->">ZOBACZ PUBLIKACJE -></span>
-                    </a>
+
+                        <div class="featured-block">
+                            <span class="featured-label" data-pl="ULUBIONE TEKSTY:" data-en="FAVORITE ARTICLES:">ULUBIONE TEKSTY:</span>
+                            <ul class="featured-list">
+                                <li>
+                                    <a href="https://www.tabletowo.pl/czym-pierwszy-gothic-nadal-imponuje-po-25-latach/" target="_blank" rel="noopener noreferrer" class="featured-item-link">
+                                        <span class="featured-item-num">01</span>
+                                        <div class="featured-item-content">
+                                            <span class="featured-item-title" data-pl="Więzienie, z którego nie chcę uciekać. Czym pierwszy Gothic nadal imponuje po 25 latach?" data-en="A prison I don't want to escape. What makes the first Gothic still impressive after 25 years?">Więzienie, z którego nie chcę uciekać. Czym pierwszy Gothic nadal imponuje po 25 latach?</span>
+                                        </div>
+                                        <span class="featured-item-arrow">-&gt;</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.tabletowo.pl/recenzja-samsung-galaxy-z-flip-7-fe-test-opinia/" target="_blank" rel="noopener noreferrer" class="featured-item-link">
+                                        <span class="featured-item-num">02</span>
+                                        <div class="featured-item-content">
+                                            <span class="featured-item-title" data-pl="(Nie)recenzja Samsunga Galaxy Z Flip 7 FE. Bezsens, który pokochałem" data-en="(Non-)review of the Samsung Galaxy Z Flip 7 FE. Nonsense I fell in love with">(Nie)recenzja Samsunga Galaxy Z Flip 7 FE. Bezsens, który pokochałem</span>
+                                        </div>
+                                        <span class="featured-item-arrow">-&gt;</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.tabletowo.pl/nintendo-w-koncu-po-polsku-mario-kart-donkey-kong/" target="_blank" rel="noopener noreferrer" class="featured-item-link">
+                                        <span class="featured-item-num">03</span>
+                                        <div class="featured-item-content">
+                                            <span class="featured-item-title" data-pl="Nintendo w końcu przemówiło po polsku. Spóźniony, ale zaskakująco udany krok" data-en="Nintendo finally speaks Polish. A belated, yet surprisingly successful step">Nintendo w końcu przemówiło po polsku. Spóźniony, ale zaskakująco udany krok</span>
+                                        </div>
+                                        <span class="featured-item-arrow">-&gt;</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.tabletowo.pl/recenzja-samsung-galaxy-z-fold-7-test-opinia/" target="_blank" rel="noopener noreferrer" class="featured-item-link">
+                                        <span class="featured-item-num">04</span>
+                                        <div class="featured-item-content">
+                                            <span class="featured-item-title" data-pl="Recenzja Samsunga Galaxy Z Fold 7. Miłość od pierwszego złożenia" data-en="Samsung Galaxy Z Fold 7 Review. Love at first fold">Recenzja Samsunga Galaxy Z Fold 7. Miłość od pierwszego złożenia</span>
+                                        </div>
+                                        <span class="featured-item-arrow">-&gt;</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.tabletowo.pl/indiana-jones-i-wielki-krag-zakon-olbrzymow-opinia/" target="_blank" rel="noopener noreferrer" class="featured-item-link">
+                                        <span class="featured-item-num">05</span>
+                                        <div class="featured-item-content">
+                                            <span class="featured-item-title" data-pl="Indiana Jones i Wielki Krąg: Zakon Olbrzymów – czy to naprawdę aż tak zły dodatek?" data-en="Indiana Jones and the Great Circle: The Order of Giants — is this DLC really that bad?">Indiana Jones i Wielki Krąg: Zakon Olbrzymów – czy to naprawdę aż tak zły dodatek?</span>
+                                        </div>
+                                        <span class="featured-item-arrow">-&gt;</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.tabletowo.pl/recenzja-sony-xperia-5-v-test-opinia/" target="_blank" rel="noopener noreferrer" class="featured-item-link">
+                                        <span class="featured-item-num">06</span>
+                                        <div class="featured-item-content">
+                                            <span class="featured-item-title" data-pl="Recenzja Sony Xperia 5 V. Miłość jest ślepa" data-en="Sony Xperia 5 V Review. Love is blind">Recenzja Sony Xperia 5 V. Miłość jest ślepa</span>
+                                        </div>
+                                        <span class="featured-item-arrow">-&gt;</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.tabletowo.pl/gta-vi-jak-moze-wygladac-na-xbox-series-s/" target="_blank" rel="noopener noreferrer" class="featured-item-link">
+                                        <span class="featured-item-num">07</span>
+                                        <div class="featured-item-content">
+                                            <span class="featured-item-title" data-pl="Grand Theft Auto VI na Xbox Series S – jak to może wyglądać? Pospekulujmy" data-en="Grand Theft Auto VI on Xbox Series S — how might it look? Let's speculate">Grand Theft Auto VI na Xbox Series S – jak to może wyglądać? Pospekulujmy</span>
+                                        </div>
+                                        <span class="featured-item-arrow">-&gt;</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.tabletowo.pl/recenzja-cyberpunk-2077-xbox-series-s/" target="_blank" rel="noopener noreferrer" class="featured-item-link">
+                                        <span class="featured-item-num">08</span>
+                                        <div class="featured-item-content">
+                                            <span class="featured-item-title" data-pl="Recenzja Cyberpunk 2077 na konsolę Xbox Series S. „Nigdy nie ma się drugiej okazji, żeby zrobić pierwsze wrażenie”" data-en="Cyberpunk 2077 on Xbox Series S Review. &ldquo;You never get a second chance to make a first impression&rdquo;">Recenzja Cyberpunk 2077 na konsolę Xbox Series S. „Nigdy nie ma się drugiej okazji, żeby zrobić pierwsze wrażenie”</span>
+                                        </div>
+                                        <span class="featured-item-arrow">-&gt;</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </article>
 
                     <a href="#modal-fotografia" class="pillar-card is-hidden" hidden>
                         <div>
                             <span class="pillar-num">02 // PHOTOGRAPHY</span>
                             <h2 class="pillar-title" data-pl="Fotografia" data-en="Photography">Fotografia</h2>
-                            <p class="pillar-text" 
-                               data-pl="Zajmuję się amatorsko fotografią sportową, reporterską, produktową i eventową — mogę podjąć się mniejszych zleceń." 
+                            <p class="pillar-text"
+                               data-pl="Zajmuję się amatorsko fotografią sportową, reporterską, produktową i eventową — mogę podjąć się mniejszych zleceń."
                                data-en="I pursue sports, reportage, product, and event photography — available for smaller commercial commissions.">
                                Zajmuję się amatorsko fotografią sportową, reporterską, produktową i eventową — mogę podjąć się mniejszych zleceń.
                             </p>
@@ -2738,25 +3044,101 @@
                         <span class="pillar-link" data-pl="OTWÓRZ PORTFOLIO ->" data-en="OPEN PORTFOLIO ->">OTWÓRZ PORTFOLIO -></span>
                     </a>
 
-                    <a href="https://youtube.com/playlist?list=PLVtAn_mVn2_8&si=VG1a1O4d0A1-xmkG" target="_blank" rel="noopener noreferrer" class="pillar-card">
+                    <article class="pillar-card activity-card">
                         <div>
                             <span class="pillar-num">02 // VIDEO PRODUCTION</span>
                             <h2 class="pillar-title" data-pl="Treści Wideo" data-en="Video Content">Treści Wideo</h2>
-                            <p class="pillar-text" 
-                               data-pl="Od lat moją pasją jest tworzenie materiałów wideo. Mam sprzęt i doświadczenie zarówno z realizacji, jak i montażu przeróżnych treści, od prostych rolek po większe materiały." 
+                            <p class="pillar-text"
+                               data-pl="Od lat moją pasją jest tworzenie materiałów wideo. Mam sprzęt i doświadczenie zarówno z realizacji, jak i montażu przeróżnych treści, od prostych rolek po większe materiały."
                                data-en="Creating video content has been my passion for years. I have the gear and experience in both shooting and editing various formats, from short-form reels to full-scale productions.">
                                Od lat moją pasją jest tworzenie materiałów wideo. Mam sprzęt i doświadczenie zarówno z realizacji, jak i montażu przeróżnych treści, od prostych rolek po większe materiały.
                             </p>
+                            <a href="https://youtube.com/playlist?list=PLVtAn_mVn2_8&si=VG1a1O4d0A1-xmkG" target="_blank" rel="noopener noreferrer" class="pillar-link" data-pl="PLAYLISTA Z PEŁNYM PORTFOLIO ->" data-en="FULL PORTFOLIO PLAYLIST ->">PLAYLISTA Z PEŁNYM PORTFOLIO -></a>
                         </div>
-                        <span class="pillar-link" data-pl="PLAYLISTA PORTFOLIO ->" data-en="PORTFOLIO PLAYLIST ->">PLAYLISTA PORTFOLIO -></span>
-                    </a>
+
+                        <div class="featured-block">
+                            <span class="featured-label" data-pl="WYRÓŻNIONE REALIZACJE WIDEO:" data-en="FEATURED VIDEO PROJECTS:">WYRÓŻNIONE REALIZACJE WIDEO:</span>
+                            <ul class="featured-list">
+                                <li>
+                                    <a href="https://youtu.be/GBa-Qi3ncRM?si=PxX-Yw3OKMTZ2ngU" target="_blank" rel="noopener noreferrer" class="featured-item-link">
+                                        <span class="featured-item-num">01</span>
+                                        <div class="featured-item-content">
+                                            <span class="featured-item-title" data-pl="The Lightkeepers! | Spectral Games Devlog #5" data-en="The Lightkeepers! | Spectral Games Devlog #5">The Lightkeepers! | Spectral Games Devlog #5</span>
+                                            <span class="featured-item-desc" data-pl="Pełna realizacja (oprócz napisów i muzyki)." data-en="Full production (excluding subtitles and music).">Pełna realizacja (oprócz napisów i muzyki).</span>
+                                        </div>
+                                        <span class="featured-item-arrow">-&gt;</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.youtube.com/watch?v=D-0o-Ok1rTM" target="_blank" rel="noopener noreferrer" class="featured-item-link">
+                                        <span class="featured-item-num">02</span>
+                                        <div class="featured-item-content">
+                                            <span class="featured-item-title" data-pl="Green Hell VR - Release Date Trailer" data-en="Green Hell VR - Release Date Trailer">Green Hell VR - Release Date Trailer</span>
+                                            <span class="featured-item-desc" data-pl="Częściowa realizacja: nagranie wszystkich ujęć do zwiastuna według scenariusza." data-en="Partial production: capturing all trailer footage based on the script.">Częściowa realizacja: nagranie wszystkich ujęć do zwiastuna według scenariusza.</span>
+                                        </div>
+                                        <span class="featured-item-arrow">-&gt;</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://youtu.be/PI8YDb8dgus?si=jaLsEBMvzRdZXS8z" target="_blank" rel="noopener noreferrer" class="featured-item-link">
+                                        <span class="featured-item-num">03</span>
+                                        <div class="featured-item-content">
+                                            <span class="featured-item-title" data-pl="Twelve Minutes (12 minut) - recenzja gry" data-en="Twelve Minutes — Game Review">Twelve Minutes (12 minut) - recenzja gry</span>
+                                            <span class="featured-item-desc" data-pl="Pełna realizacja (oprócz lektora)." data-en="Full production (excluding voice-over).">Pełna realizacja (oprócz lektora).</span>
+                                        </div>
+                                        <span class="featured-item-arrow">-&gt;</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.youtube.com/watch?v=_TAGaQeJofg" target="_blank" rel="noopener noreferrer" class="featured-item-link">
+                                        <span class="featured-item-num">04</span>
+                                        <div class="featured-item-content">
+                                            <span class="featured-item-title" data-pl="Medieval Dynasty New Settlement - Trailer" data-en="Medieval Dynasty New Settlement - Trailer">Medieval Dynasty New Settlement - Trailer</span>
+                                            <span class="featured-item-desc" data-pl="Częściowa realizacja: nagranie wszystkich ujęć, pomoc przy scenariuszu, a także feedbackowanie." data-en="Partial production: capturing all footage, script assistance, and creative feedback.">Częściowa realizacja: nagranie wszystkich ujęć, pomoc przy scenariuszu, a także feedbackowanie.</span>
+                                        </div>
+                                        <span class="featured-item-arrow">-&gt;</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://youtu.be/QNETy8QMbew?si=7jVDSj8O4R-7pzYd" target="_blank" rel="noopener noreferrer" class="featured-item-link">
+                                        <span class="featured-item-num">05</span>
+                                        <div class="featured-item-content">
+                                            <span class="featured-item-title" data-pl="Short: Gamescom 2026 by Spectral Games" data-en="Short: Gamescom 2026 by Spectral Games">Short: Gamescom 2026 by Spectral Games</span>
+                                            <span class="featured-item-desc" data-pl="Częściowa realizacja: montaż i napisy." data-en="Partial production: editing and subtitles.">Częściowa realizacja: montaż i napisy.</span>
+                                        </div>
+                                        <span class="featured-item-arrow">-&gt;</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://youtu.be/7syf2ivgVRU?si=BJhJHovBoVmQ5hH4" target="_blank" rel="noopener noreferrer" class="featured-item-link">
+                                        <span class="featured-item-num">06</span>
+                                        <div class="featured-item-content">
+                                            <span class="featured-item-title" data-pl="Wywiad z MKwadrat nt. The Lightkeepers" data-en="Interview with MKwadrat about The Lightkeepers">Wywiad z MKwadrat nt. The Lightkeepers</span>
+                                            <span class="featured-item-desc" data-pl="Pełna realizacja." data-en="Full production.">Pełna realizacja.</span>
+                                        </div>
+                                        <span class="featured-item-arrow">-&gt;</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://youtu.be/A1CZurAKKiU?si=eFFhZT4K1IFnxFbO" target="_blank" rel="noopener noreferrer" class="featured-item-link">
+                                        <span class="featured-item-num">07</span>
+                                        <div class="featured-item-content">
+                                            <span class="featured-item-title" data-pl="Recenzja gry Mafia II: Edycja Ostateczna" data-en="Mafia II: Definitive Edition — Game Review">Recenzja gry Mafia II: Edycja Ostateczna</span>
+                                            <span class="featured-item-desc" data-pl="Pełna realizacja." data-en="Full production.">Pełna realizacja.</span>
+                                        </div>
+                                        <span class="featured-item-arrow">-&gt;</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </article>
 
                     <a href="#modal-grafika" class="pillar-card is-hidden" hidden>
                         <div>
                             <span class="pillar-num">04 // GRAPHIC DESIGN</span>
                             <h2 class="pillar-title" data-pl="Usługi graficzne" data-en="Graphic Design Services">Usługi graficzne</h2>
-                            <p class="pillar-text" 
-                               data-pl="Z wykształcenia wyższego jestem grafikiem. Mogę realizować również zlecenia graficzne." 
+                            <p class="pillar-text"
+                               data-pl="Z wykształcenia wyższego jestem grafikiem. Mogę realizować również zlecenia graficzne."
                                data-en="I hold a university degree in graphic design and also take on commercial graphic design projects.">
                                Z wykształcenia wyższego jestem grafikiem. Mogę realizować również zlecenia graficzne.
                             </p>
@@ -2771,12 +3153,12 @@
             <div id="kontakt" class="page-view narrow-view">
 
                 <div class="page-header">
-                    <span class="page-tag" data-pl="POROZMAWIAJMY // B2B & MEDIA" data-en="LET'S TALK // B2B & MEDIA">
-                        POROZMAWIAJMY // B2B & MEDIA
+                    <span class="page-tag" data-pl="POROZMAWIAJMY // B2B &amp; MEDIA" data-en="LET'S TALK // B2B &amp; MEDIA">
+                        POROZMAWIAJMY // B2B &amp; MEDIA
                     </span>
                     <h1 class="page-title" data-pl="Kontakt" data-en="Contact">Kontakt</h1>
-                    <p class="page-lead" 
-                       data-pl="Szukasz producenta do projektu gamedev/VR lub chcesz porozmawiać o innej potencjalnej współpracy? Pisz śmiało!" 
+                    <p class="page-lead"
+                       data-pl="Szukasz producenta do projektu gamedev/VR lub chcesz porozmawiać o innej potencjalnej współpracy? Pisz śmiało!"
                        data-en="Looking for a producer for a gamedev/VR project or want to discuss another potential collaboration? Feel free to reach out!">
                        Szukasz producenta do projektu gamedev/VR lub chcesz porozmawiać o innej potencjalnej współpracy? Pisz śmiało!
                     </p>
@@ -2794,8 +3176,8 @@
                             </button>
                         </div>
 
-                        <p class="pillar-text" 
-                           data-pl="Rozliczenia w modelu B2B (faktura VAT / Europejski NIP)." 
+                        <p class="pillar-text"
+                           data-pl="Rozliczenia w modelu B2B (faktura VAT / Europejski NIP)."
                            data-en="B2B invoicing available (EU VAT).">
                            Rozliczenia w modelu B2B (faktura VAT / Europejski NIP).
                         </p>
@@ -2833,7 +3215,7 @@
 
     <div id="project-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
         <div id="project-modal-window" class="modal-window">
-            
+
             <div class="modal-top-bar">
                 <span id="modal-dynamic-tag" class="page-tag"></span>
                 <button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="Zamknij okno">
@@ -2846,7 +3228,7 @@
                 <h1 class="page-title">Project: Paper</h1>
 
                 <div class="project-hero-media">
-                    <img src="assets/project-paper.jpg" loading="lazy" alt="Project: Paper" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');">
+                    <img src="assets/project-paper.jpg" loading="lazy" decoding="async" alt="Project: Paper" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');">
                     <span class="img-placeholder-label">[ assets/project-paper.jpg // 16:9 ]</span>
                 </div>
 
@@ -2888,7 +3270,7 @@
                 <h1 class="page-title">Clock Work</h1>
 
                 <div class="project-hero-media">
-                    <img src="assets/clockwork.jpg" loading="lazy" alt="Clock Work" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');">
+                    <img src="assets/clockwork.jpg" loading="lazy" decoding="async" alt="Clock Work" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');">
                     <span class="img-placeholder-label">[ assets/clockwork.jpg // 16:9 ]</span>
                 </div>
 
@@ -2907,7 +3289,7 @@
                     </div>
                     <div class="spec-item">
                         <span data-pl="DATA WYDANIA" data-en="RELEASE DATE">DATA WYDANIA</span>
-                        <strong data-pl="[DATA]" data-en="[DATE]">[DATA]</strong>
+                        <strong>2021</strong>
                     </div>
                 </div>
 
@@ -2929,7 +3311,7 @@
                 <h1 class="page-title">The Lightkeepers</h1>
 
                 <div class="project-hero-media">
-                    <img src="assets/lightkeepers.jpg" loading="lazy" alt="The Lightkeepers" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');">
+                    <img src="assets/lightkeepers.jpg" loading="lazy" decoding="async" alt="The Lightkeepers" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');">
                     <span class="img-placeholder-label">[ assets/lightkeepers.jpg // 16:9 ]</span>
                 </div>
 
@@ -2960,20 +3342,27 @@
                        Planowanie kamieni milowych, zarządzanie backlogiem, koordynacja pracy zespołu deweloperskiego, nadzór nad procesem certyfikacji Meta oraz współtworzenie systemów rozgrywki.
                     </p>
                 </div>
+
+                <div class="modal-stores-section">
+                    <span class="modal-stores-label" data-pl="ZOBACZ W SKLEPIE:" data-en="VIEW ON STORE:">ZOBACZ W SKLEPIE:</span>
+                    <div class="store-links">
+                        <a href="https://www.meta.com/experiences/the-lightkeepers-protect-the-lighthouse/27856043040707456/" target="_blank" rel="noopener noreferrer" class="store-btn">Meta Quest -&gt;</a>
+                    </div>
+                </div>
             </div>
 
             <div id="projekt-mdns" class="modal-content-item" data-parent-tab="zewnetrzne-projekty" data-studio-class="studio-spectral" data-tag-pl="<span>SPECTRAL GAMES //</span> <span class='tag-date-nowrap'>2023 — 2026</span>" data-tag-en="<span>SPECTRAL GAMES //</span> <span class='tag-date-nowrap'>2023 — 2026</span>">
                 <h1 class="page-title">Medieval Dynasty New Settlement</h1>
 
                 <div class="project-hero-media">
-                    <img src="assets/mdns.jpg" loading="lazy" alt="Medieval Dynasty New Settlement" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');">
+                    <img src="assets/mdns.jpg" loading="lazy" decoding="async" alt="Medieval Dynasty New Settlement" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');">
                     <span class="img-placeholder-label">[ assets/mdns.jpg // 16:9 ]</span>
                 </div>
 
                 <div class="project-specs">
                     <div class="spec-item">
                         <span data-pl="STANOWISKO" data-en="ROLE">STANOWISKO</span>
-                        <strong>QA Lead & Associate Producer</strong>
+                        <strong>QA Lead &amp; Associate Producer</strong>
                     </div>
                     <div class="spec-item">
                         <span data-pl="PLATFORMA" data-en="PLATFORM">PLATFORMA</span>
@@ -2997,13 +3386,20 @@
                        Organizacja procesów testowych dla rozbudowanego otwartego świata w VR, kontrola wydajności na mobilnym sprzęcie Quest, koordynacja poprawek oraz wsparcie produkcyjne przy kolejnych aktualizacjach i trybie kooperacji.
                     </p>
                 </div>
+
+                <div class="modal-stores-section">
+                    <span class="modal-stores-label" data-pl="ZOBACZ W SKLEPIE:" data-en="VIEW ON STORE:">ZOBACZ W SKLEPIE:</span>
+                    <div class="store-links">
+                        <a href="https://www.meta.com/experiences/medieval-dynasty-new-settlement/5900444653303887/" target="_blank" rel="noopener noreferrer" class="store-btn">Meta Quest -&gt;</a>
+                    </div>
+                </div>
             </div>
 
-            <div id="projekt-bulletstorm" class="modal-content-item" data-parent-tab="zewnetrzne-projekty" data-studio-class="studio-incuvo" data-tag-pl="<span>INCUVO & PEOPLE CAN FLY //</span> <span class='tag-date-nowrap'>2022 — 2023</span>" data-tag-en="<span>INCUVO & PEOPLE CAN FLY //</span> <span class='tag-date-nowrap'>2022 — 2023</span>">
+            <div id="projekt-bulletstorm" class="modal-content-item" data-parent-tab="zewnetrzne-projekty" data-studio-class="studio-incuvo" data-tag-pl="<span>INCUVO &amp; PEOPLE CAN FLY //</span> <span class='tag-date-nowrap'>2022 — 2023</span>" data-tag-en="<span>INCUVO &amp; PEOPLE CAN FLY //</span> <span class='tag-date-nowrap'>2022 — 2023</span>">
                 <h1 class="page-title">Bulletstorm VR</h1>
 
                 <div class="project-hero-media">
-                    <img src="assets/bulletstorm-vr.jpg" loading="lazy" alt="Bulletstorm VR" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');">
+                    <img src="assets/bulletstorm-vr.jpg" loading="lazy" decoding="async" alt="Bulletstorm VR" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');">
                     <span class="img-placeholder-label">[ assets/bulletstorm-vr.jpg // 16:9 ]</span>
                 </div>
 
@@ -3034,13 +3430,22 @@
                        Zarządzanie testami na trzech równoległych platformach sprzętowych (Meta Quest, PSVR2, PCVR), weryfikacja mechanik strzelania i komfortu VR oraz prowadzenie dokumentacji certyfikacyjnej.
                     </p>
                 </div>
+
+                <div class="modal-stores-section">
+                    <span class="modal-stores-label" data-pl="DOSTĘPNE W SKLEPACH:" data-en="AVAILABLE ON:">DOSTĘPNE W SKLEPACH:</span>
+                    <div class="store-links">
+                        <a href="https://www.meta.com/experiences/bulletstorm-vr/6565887093433499/" target="_blank" rel="noopener noreferrer" class="store-btn">Meta Quest -&gt;</a>
+                        <a href="https://store.steampowered.com/app/2451320/Bulletstorm_VR/" target="_blank" rel="noopener noreferrer" class="store-btn">Steam -&gt;</a>
+                        <a href="https://store.playstation.com/pl-pl/product/EP2083-PPSA18369_00-0278873986686692" target="_blank" rel="noopener noreferrer" class="store-btn">PlayStation Store -&gt;</a>
+                    </div>
+                </div>
             </div>
 
             <div id="projekt-ghvr" class="modal-content-item" data-parent-tab="zewnetrzne-projekty" data-studio-class="studio-incuvo" data-tag-pl="<span>INCUVO //</span> <span class='tag-date-nowrap'>2021 — 2023</span>" data-tag-en="<span>INCUVO //</span> <span class='tag-date-nowrap'>2021 — 2023</span>">
                 <h1 class="page-title">Green Hell VR</h1>
 
                 <div class="project-hero-media">
-                    <img src="assets/green-hell-vr.jpg" loading="lazy" alt="Green Hell VR" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');">
+                    <img src="assets/green-hell-vr.jpg" loading="lazy" decoding="async" alt="Green Hell VR" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');">
                     <span class="img-placeholder-label">[ assets/green-hell-vr.jpg // 16:9 ]</span>
                 </div>
 
@@ -3071,13 +3476,22 @@
                        Testowanie złożonych systemów craftingu, fizyki i przetrwania w środowisku VR, nadzór nad stabilnością wersji na PCVR oraz Meta Quest, a także koordynacja testów dla aktualizacji zawartości.
                     </p>
                 </div>
+
+                <div class="modal-stores-section">
+                    <span class="modal-stores-label" data-pl="DOSTĘPNE W SKLEPACH:" data-en="AVAILABLE ON:">DOSTĘPNE W SKLEPACH:</span>
+                    <div class="store-links">
+                        <a href="https://www.meta.com/experiences/green-hell-vr/3815577785147028/" target="_blank" rel="noopener noreferrer" class="store-btn">Meta Quest -&gt;</a>
+                        <a href="https://store.steampowered.com/app/1782330/Green_Hell_VR/" target="_blank" rel="noopener noreferrer" class="store-btn">Steam -&gt;</a>
+                        <a href="https://store.playstation.com/pl-pl/product/EP7080-PPSA09114_00-GREENHELLVR00000" target="_blank" rel="noopener noreferrer" class="store-btn">PlayStation Store -&gt;</a>
+                    </div>
+                </div>
             </div>
 
             <div id="projekt-blairwitch" class="modal-content-item" data-parent-tab="zewnetrzne-projekty" data-studio-class="studio-incuvo" data-tag-pl="<span>INCUVO //</span> <span class='tag-date-nowrap'>2021</span>" data-tag-en="<span>INCUVO //</span> <span class='tag-date-nowrap'>2021</span>">
                 <h1 class="page-title">Blair Witch VR</h1>
 
                 <div class="project-hero-media">
-                    <img src="assets/blair-witch-vr.jpg" loading="lazy" alt="Blair Witch VR" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');">
+                    <img src="assets/blair-witch-vr.jpg" loading="lazy" decoding="async" alt="Blair Witch VR" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');">
                     <span class="img-placeholder-label">[ assets/blair-witch-vr.jpg // 16:9 ]</span>
                 </div>
 
@@ -3107,6 +3521,14 @@
                        data-en="Verifying tactile VR interactions (flashlight, camcorder, companion mechanics), framerate stability checks, and compliance testing for Sony PlayStation VR and SteamVR certification.">
                        Weryfikacja interakcji VR (latarka, kamera, interakcje z psem Bulletem), kontrola płynności wyświetlania obrazu oraz testy pod kątem certyfikacji Sony PlayStation VR i SteamVR.
                     </p>
+                </div>
+
+                <div class="modal-stores-section">
+                    <span class="modal-stores-label" data-pl="DOSTĘPNE W SKLEPACH:" data-en="AVAILABLE ON:">DOSTĘPNE W SKLEPACH:</span>
+                    <div class="store-links">
+                        <a href="https://store.playstation.com/pl-pl/product/EP8162-CUSA26333_00-0912274410955460" target="_blank" rel="noopener noreferrer" class="store-btn">PlayStation Store -&gt;</a>
+                        <a href="https://store.steampowered.com/app/1576350/Blair_Witch_VR/" target="_blank" rel="noopener noreferrer" class="store-btn">Steam -&gt;</a>
+                    </div>
                 </div>
             </div>
 
@@ -3176,7 +3598,7 @@
     </div>
 
     <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Informacja o pamięci lokalnej">
-        <p data-pl="Strona nie używa plików śledzących ani reklam. Korzystamy wyłącznie z pamięci lokalnej przeglądarki do zapamiętania wybranego języka i motywu." 
+        <p data-pl="Strona nie używa plików śledzących ani reklam. Korzystamy wyłącznie z pamięci lokalnej przeglądarki do zapamiętania wybranego języka i motywu."
            data-en="This site uses no tracking cookies or ads. Browser local storage is used solely to remember your chosen language and theme.">
            Strona nie używa plików śledzących ani reklam. Korzystamy wyłącznie z pamięci lokalnej przeglądarki do zapamiętania wybranego języka i motywu.
         </p>
@@ -3186,7 +3608,7 @@
     <footer>
         <div class="container footer-inner">
             <div>
-                &copy; <span id="current-year"></span> Pisula Games. 
+                &copy; <span id="current-year"></span> Pisula Games.
                 <span data-pl="Wszelkie prawa zastrzeżone." data-en="All rights reserved.">Wszelkie prawa zastrzeżone.</span>
             </div>
             <div class="footer-links">
@@ -3197,6 +3619,20 @@
 
     <script>
         document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        function getExperienceYears() {
+            const now = new Date();
+            let years = now.getFullYear() - 2021;
+            if (now.getMonth() < 5) years -= 1;
+            return Math.max(1, years);
+        }
+
+        function updateExperienceYears() {
+            const years = getExperienceYears();
+            document.querySelectorAll('.exp-years').forEach(el => {
+                el.textContent = years;
+            });
+        }
 
         const cookieBanner = document.getElementById('cookie-banner');
         const cookieAcceptBtn = document.getElementById('cookie-accept-btn');
@@ -3237,18 +3673,13 @@
             const container = document.getElementById(containerId);
             if (!container) return;
 
-            const items = [];
-            for (let i = 1; i <= count; i++) {
-                const num = String(i).padStart(2, '0');
-                items.push(`${folder}/${prefix}-${num}.jpg`);
-            }
-
+            const items = Array.from({ length: count }, (_, i) => `${folder}/${prefix}-${String(i + 1).padStart(2, '0')}.jpg`);
             let currentIndex = 0;
 
             container.innerHTML = `
                 <div class="carousel-stage">
                     <button type="button" class="carousel-nav-btn prev" aria-label="Poprzedni slajd">&lt;</button>
-                    <img src="${items[0]}" alt="Portfolio ${prefix} 1" loading="lazy">
+                    <img src="${items[0]}" alt="Portfolio ${prefix} 1" loading="lazy" decoding="async">
                     <span class="img-placeholder-label">[ ${items[0]} ]</span>
                     <button type="button" class="carousel-nav-btn next" aria-label="Następny slajd">&gt;</button>
                     <span class="carousel-counter">1 / ${count}</span>
@@ -3256,7 +3687,7 @@
                 <div class="carousel-thumbs">
                     ${items.map((src, idx) => `
                         <button type="button" class="carousel-thumb-btn ${idx === 0 ? 'active' : ''}" data-idx="${idx}" aria-label="Slajd ${idx + 1}">
-                            <img src="${src}" alt="Miniatura ${idx + 1}" loading="lazy" onerror="this.style.display='none'; this.parentElement.textContent='${String(idx + 1).padStart(2, '0')}';">
+                            <img src="${src}" alt="Miniatura ${idx + 1}" loading="lazy" decoding="async" onerror="this.style.display='none'; this.parentElement.textContent='${String(idx + 1).padStart(2, '0')}';">
                         </button>
                     `).join('')}
                 </div>
@@ -3414,7 +3845,7 @@
             navLinks.forEach(link => {
                 const isActive = link.getAttribute('data-target') === activeTab;
                 link.classList.toggle('active', isActive);
-                if (isActive) {
+                if (isActive && shouldScroll) {
                     link.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
                 }
             });
@@ -3466,11 +3897,11 @@
             modalWindow.classList.toggle('is-scrolled', modalWindow.scrollTop > 30);
         }, { passive: true });
 
-        function handleRoute() {
+        function handleRoute(shouldScroll = true) {
             const hash = window.location.hash.replace('#', '');
             if (!hash) {
                 closeModal(false);
-                setActiveTab('home', true);
+                setActiveTab('home', shouldScroll);
                 return;
             }
 
@@ -3479,11 +3910,11 @@
                 openModal(matchingModal);
             } else {
                 closeModal(false);
-                setActiveTab(hash, true);
+                setActiveTab(hash, shouldScroll);
             }
         }
 
-        window.addEventListener('hashchange', handleRoute);
+        window.addEventListener('hashchange', () => handleRoute(true));
 
         modalCloseBtn.addEventListener('click', () => closeModal(true));
 
@@ -3517,6 +3948,8 @@
                 el.innerHTML = el.getAttribute(`data-${lang}`);
             });
 
+            updateExperienceYears();
+
             langButtons.forEach(btn => {
                 btn.classList.toggle('active', btn.getAttribute('data-set-lang') === lang);
             });
@@ -3529,8 +3962,7 @@
                 return;
             }
             const browserLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
-            const detectedLang = browserLang.startsWith('pl') ? 'pl' : 'en';
-            setLanguage(detectedLang);
+            setLanguage(browserLang.startsWith('pl') ? 'pl' : 'en');
         }
 
         langButtons.forEach(btn => {
@@ -3557,10 +3989,9 @@
             themeLabel.textContent = themeLabel.getAttribute(`data-${currentLang}`);
         }
 
-        const savedTheme = localStorage.getItem('site_theme') || 'dark';
-        setTheme(savedTheme);
+        setTheme(localStorage.getItem('site_theme') || 'dark');
         initLanguage();
-        handleRoute();
+        handleRoute(false);
 
         themeToggleBtn.addEventListener('click', () => {
             const currentTheme = document.documentElement.getAttribute('data-theme');
